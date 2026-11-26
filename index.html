@@ -23,8 +23,8 @@
 <body><main class="app">
 <header class="top"><div class="brand">My Little Blue ♡<small>YOUR LITTLE MONEY DIARY · VERSION 2.0 ✨</small></div><div class="bubble">🩵</div></header>
 <section id="dashboard" class="page active">
-<div class="hero"><div class="eyebrow">🩵 YOUR LITTLE MONEY POOL</div><div class="total" id="total">Rp 853.564</div><div class="accounts"><div class="account"><span>♡ Main account</span><b id="mainBal">Rp 81.832</b></div><div class="account"><span>✧ Savings</span><b id="saveBal">Rp 771.732</b></div></div></div>
-<div class="grid"><div class="stat"><div class="symbol">↘️</div><span>Cycle spending</span><b id="spending">Rp 3.524.859</b></div><div class="stat"><div class="symbol">💳</div><span>SPayLater outstanding</span><b id="spay">Rp 0</b></div></div>
+<div class="hero"><div class="eyebrow">🩵 YOUR LITTLE MONEY POOL</div><div class="total" id="total">Rp 0</div><div class="accounts"><div class="account"><span>♡ Main account</span><b id="mainBal">Rp 0</b></div><div class="account"><span>✧ Savings</span><b id="saveBal">Rp 0</b></div></div></div>
+<div class="grid"><div class="stat"><div class="symbol">↘️</div><span>Cycle spending</span><b id="spending">Rp 0</b></div><div class="stat"><div class="symbol">💳</div><span>SPayLater outstanding</span><b id="spay">Rp 0</b></div></div>
 <div class="panel"><div class="row"><b id="cycleTitle">Current money cycle</b><span class="pill">25th – 24th</span></div><div class="subtle" id="cycleDates">25 Nov – 24 Dec 2026</div><div class="grid" style="margin-bottom:0"><div><span class="subtle">Income</span><b id="income">Rp 0</b></div><div><span class="subtle">Spending</span><b id="cycleSpend">Rp 0</b></div></div></div>
 <div class="section-head"><h2>Little money moments ✿</h2><button class="smallbtn" onclick="showPage('ledger')">See all</button></div><div class="panel" id="recent"></div>
 <div class="hint">A little reminder: transfers between Main and Savings are not spending. Cash withdrawals are recorded as spending, just like you prefer.</div>
@@ -61,11 +61,10 @@
 <button class="tab" data-page="more" onclick="showPage('more')"><strong>♡</strong>More</button>
 </div></nav><div class="toast" id="toast"></div>
 <script>
-const BACKUP_SEED={"transactions":[],"openingMain":0,"openingSavings":0,"openingSpay":0,"loans":[]};
-const KEY='littleBlueMoney_v1';
+// Privacy-safe blank installation: personal transactions are imported by the user.
+const KEY='littleBlueMoney_v2';
 let data;
-try{const stored=JSON.parse(localStorage.getItem(KEY));if(stored&&Array.isArray(stored.transactions)){data={...BACKUP_SEED,...stored,transactions:stored.transactions,goals:Array.isArray(stored.goals)?stored.goals:[]};}else data={...BACKUP_SEED,goals:[]};}catch(e){data={...BACKUP_SEED,goals:[]};}
-if(!Array.isArray(data.goals))data.goals=[];if(!Array.isArray(data.loans))data.loans=[];
+try{const stored=JSON.parse(localStorage.getItem(KEY));if(stored&&Array.isArray(stored.transactions)){data={transactions:stored.transactions,openingMain:Number(stored.openingMain)||0,openingSavings:Number(stored.openingSavings)||0,openingSpay:Number(stored.openingSpay)||0,loans:Array.isArray(stored.loans)?stored.loans:[],goals:Array.isArray(stored.goals)?stored.goals:[]};}else data={transactions:[],openingMain:0,openingSavings:0,openingSpay:0,loans:[],goals:[]};}catch(e){data={transactions:[],openingMain:0,openingSavings:0,openingSpay:0,loans:[],goals:[]};}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));}
 save();
 const rupiah=n=>'Rp '+Math.round(Number(n)||0).toLocaleString('id-ID');
